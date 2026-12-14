@@ -1,0 +1,27 @@
+[workspace]
+members = ["transport"]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+repository = "https://github.com/Vidpic/lxi-scope"
+keywords = ["oscilloscope", "scpi", "lxi", "vxi11", "hislip"]
+categories = ["hardware-support", "network-programming", "science"]
+
+[workspace.dependencies]
+lxi-transport = { path = "transport", version = "0.1.0" }
+async-trait = "0.1"
+thiserror = "2"
+tokio = { version = "1", features = ["net", "io-util", "time"] }
+
+[workspace.lints.rust]
+missing_docs = "warn"
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(docsrs)"] }
+
+[workspace.lints.rustdoc]
+broken_intra_doc_links = "deny"
+private_intra_doc_links = "warn"
+bare_urls = "warn"
