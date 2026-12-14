@@ -6,6 +6,10 @@
 </p>
 
 <p align="center">
+  <a href="https://crates.io/crates/lxi-scope"><img alt="crates.io" src="https://img.shields.io/crates/v/lxi-scope?style=flat-square&logo=rust&logoColor=white"></a>
+  <a href="https://docs.rs/lxi-scope"><img alt="docs.rs" src="https://img.shields.io/docsrs/lxi-scope?style=flat-square&logo=docsdotrs&logoColor=white"></a>
+  <a href="LICENSE-MIT"><img alt="license: MIT" src="https://img.shields.io/crates/l/lxi-scope?style=flat-square"></a>
+  <br>
   <a href="Cargo.toml"><img alt="MSRV 1.88" src="https://img.shields.io/badge/MSRV-1.88-dea584?style=flat-square&logo=rust&logoColor=white"></a>
   <a href="Cargo.toml"><img alt="edition 2024" src="https://img.shields.io/badge/edition-2024-e43716?style=flat-square&logo=rust&logoColor=white"></a>
   <a href="https://tokio.rs"><img alt="async: tokio" src="https://img.shields.io/badge/async-tokio-8b5cf6?style=flat-square"></a>
