@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="Cargo.toml"><img alt="MSRV 1.85" src="https://img.shields.io/badge/MSRV-1.85-dea584?style=flat-square&logo=rust&logoColor=white"></a>
+  <a href="Cargo.toml"><img alt="MSRV 1.88" src="https://img.shields.io/badge/MSRV-1.88-dea584?style=flat-square&logo=rust&logoColor=white"></a>
   <a href="Cargo.toml"><img alt="edition 2024" src="https://img.shields.io/badge/edition-2024-e43716?style=flat-square&logo=rust&logoColor=white"></a>
   <a href="https://tokio.rs"><img alt="async: tokio" src="https://img.shields.io/badge/async-tokio-8b5cf6?style=flat-square"></a>
   <br>
@@ -15,20 +15,13 @@
   <a href="docs/drivers.md"><img alt="35 families" src="https://img.shields.io/badge/families-35-0ea5e9?style=flat-square"></a>
 </p>
 
-<p align="center">
-  <a href="#usage">Usage</a> ·
-  <a href="docs/drivers.md">Drivers</a> ·
-  <a href="docs/design.md">Design</a> ·
-  <a href="docs/hardware-checks.md">Hardware checks</a> ·
-  <a href="docs/manuals.md">Manuals</a>
-</p>
-
 - one `Oscilloscope` trait, five drivers: R&S RT, R&S MXO/RTO, Rigol,
   Tektronix, Teledyne LeCroy MAUI
-- VXI-11 and HiSLIP in pure Rust on tokio, binary-safe; no raw socket, no VISA
-- model detection from `*IDN?`, HiSLIP with VXI-11 fallback
-- settings in SI units with vendor-neutral meaning; raw SCPI for the rest
-- hardware-tested on an R&S RTM3002, other drivers built from the manuals
+- VXI-11 and HiSLIP in Rust on tokio, no VISA
+- model detected from `*IDN?`; HiSLIP first, VXI-11 as fallback
+- optional capabilities checked at runtime: `scope.supports(Feature::RuntTrigger)`
+- SI units; raw SCPI for anything else
+- tested on an R&S RTM3002; the other drivers are written from the manuals
 
 ## Usage
 
@@ -51,7 +44,7 @@ let vpp = scope.measure(Source::Channel(1), Measurement::PeakToPeak).await?;
 let idn = scope.scpi().query("*IDN?").await?;              // raw SCPI
 ```
 
-Identify a scope without a driver:
+Identify a scope:
 
 ```sh
 cargo run -p lxi-scope --example probe -- 192.168.1.50
@@ -61,18 +54,20 @@ cargo run -p lxi-scope --example probe -- 192.168.1.50
 
 ```sh
 cargo test                                   # unit + mock-driver tests
-LXI_HOST=<ip> cargo test -p lxi-scope --test hardware -- --ignored --nocapture --test-threads=1
+LXI_HOST=<ip> cargo test -p lxi-scope --test hardware --test hardware_features -- --ignored --nocapture --test-threads=1
 ```
 
 The hardware tests reset the scope.
 
 ## Documentation
 
-| | |
-|---|---|
-| [Drivers](docs/drivers.md) | families per driver, which methods each supports |
-| [Design](docs/design.md) | crates, API principles |
-| [Hardware checks](docs/hardware-checks.md) | what to verify per driver on a real scope, API gaps |
-| [Manuals](docs/manuals.md) | which families are in scope, protocols, PDF sources |
+- [Drivers](docs/drivers.md): families and features per driver
+- [Design](docs/design.md): crates and API rules
+- [Hardware checks](docs/hardware-checks.md): open bench checks, API gaps
+- [Manuals](docs/manuals.md): families, protocols, PDF sources
+- API: `cargo doc --open`
 
-API docs: `cargo doc --open`.
+## License
+
+[MIT](LICENSE-MIT). Changes: [CHANGELOG.md](CHANGELOG.md); checks and releases:
+[CONTRIBUTING.md](CONTRIBUTING.md).
