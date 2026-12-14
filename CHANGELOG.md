@@ -8,6 +8,8 @@ versions may break the API).
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-14
+
 ### Added
 
 - `lxi-transport`: VXI-11 and HiSLIP on tokio, VISA-style resource strings,
@@ -20,4 +22,5 @@ versions may break the API).
   math and FFT, digital channels, measurements, screenshots, setups,
   references, segmented memory, current channels.
 
-[Unreleased]: https://github.com/Vidpic/lxi-scope/commits/main
+[Unreleased]: https://github.com/Vidpic/lxi-scope/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/Vidpic/lxi-scope/releases/tag/v0.1.0
