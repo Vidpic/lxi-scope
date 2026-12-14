@@ -36,9 +36,13 @@ plus a nightly docs.rs build and a check with the `rust-version` from
 
 Both crates share one version and one tag `v<version>`.
 [cargo-release](https://github.com/crate-ci/cargo-release) bumps the
-version, dates the changelog, commits, tags, publishes and pushes:
+version, dates the changelog, commits, tags and pushes; the tag starts
+[release.yml](.github/workflows/release.yml), which publishes both crates
+and creates the GitHub release from the changelog:
 
 ```sh
 cargo release minor            # dry run
 cargo release minor --execute
 ```
+
+Publishing needs the repository secret `CARGO_REGISTRY_TOKEN`.
